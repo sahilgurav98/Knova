@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(37, 99, 235, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.08), transparent 55%),
+      #06080d;
+    color: #f1f5f9;
+    font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(15, 22, 36, 0.85) 0%, rgba(10, 14, 23, 0.92) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.glass-card {
+  background: rgba(13, 19, 31, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.11);
+}
+
+.blue-glow {
+  box-shadow: 0 0 28px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.brand-logo {
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+}
+
+.panel-glow {
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55), 0 0 48px rgba(37, 99, 235, 0.1);
+}
+
+.typing-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: linear-gradient(180deg, #60a5fa, #22d3ee);
+  animation: blink 1s step-end infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Rich academic Markdown + GFM + KaTeX styling */
+.knova-markdown {
+  font-size: 0.925rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+
+.knova-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.knova-markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.knova-markdown h1,
+.knova-markdown h2,
+.knova-markdown h3,
+.knova-markdown h4 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+  line-height: 1.35;
+}
+
+.knova-markdown h1 { font-size: 1.28rem; }
+.knova-markdown h2 { font-size: 1.14rem; border-bottom: 1px solid rgba(148, 163, 184, 0.12); padding-bottom: 0.3rem; }
+.knova-markdown h3 { font-size: 1.02rem; color: #bfdbfe; }
+
+.knova-markdown p {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.knova-markdown strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.knova-markdown ul,
+.knova-markdown ol {
+  margin: 0.65em 0;
+  padding-left: 1.45em;
+}
+
+.knova-markdown ul {
+  list-style-type: disc;
+}
+
+.knova-markdown ol {
+  list-style-type: decimal;
+}
+
+.knova-markdown li {
+  margin: 0.3em 0;
+}
+
+.knova-markdown li::marker {
+  color: #60a5fa;
+}
+
+.knova-markdown blockquote {
+  margin: 0.85em 0;
+  padding: 0.55rem 0.9rem;
+  border-left: 3px solid #3b82f6;
+  background: rgba(30, 58, 138, 0.15);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #cbd5e1;
+}
+
+.knova-markdown hr {
+  border: 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  margin: 1.25em 0;
+}
+
+.knova-markdown a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.knova-markdown a:hover {
+  color: #93c5fd;
+}
+
+.knova-markdown code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84em;
+  background: rgba(148, 163, 184, 0.14);
+  color: #bae6fd;
+  padding: 0.15em 0.4em;
+  border-radius: 0.35rem;
+}
+
+.knova-markdown pre {
+  margin: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.knova-markdown pre code {
+  background: transparent;
+  color: #e2e8f0;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.knova-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.knova-markdown th {
+  text-align: left;
+  font-weight: 600;
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.8);
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.knova-markdown td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.knova-markdown tr:nth-child(even) td {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.knova-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
